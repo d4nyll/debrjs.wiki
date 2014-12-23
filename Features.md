@@ -1,0 +1,5 @@
+Below are the major features which makes debrjs different from other Q&A frameworks:
+
+1. **Open-source** - debrjs is licensed under GPL V3, which requires distributors of the code and/or any derivative work to be licensed under the same terms. This is an effort to promote more open-source projects.
+1. **Version-friendly** - Answers in traditional Q&A sites do not take into account the version of a software, thus many answers to questions are out-of-date and irrelevant. In the best cases, answers which relates to all the versions are clumped into one long text, which developers may find hard to extract the information they need. In debrjs, every answer must be associated with a version range, to which this particular answer applies to. Each answer will also be self-contained, thus a user shouldn't need to refer to other answers.
+1. **Relevant Bookmarks** - You can bookmark both the question and/or the answer, whichever you find the most relevant.
