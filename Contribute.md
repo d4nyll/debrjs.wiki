@@ -1,4 +1,3 @@
-#Contribute
 What we need more than anything is feedback. The easiest way to provide feedback is through [creating a new issue](https://github.com/d4nyll/debrjs/issues/new). If you'd like to contribute to the code itself, please email [Daniel](mailto:dan@danyll.com) and state which part of the project you want to work on.
 
 ##Contributors
