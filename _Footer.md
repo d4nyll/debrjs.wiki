@@ -1,0 +1,1 @@
+This is currently a working copy of the wiki, and is used as a draft for the functional specification. Features will appear here ***before*** they are implemented.
