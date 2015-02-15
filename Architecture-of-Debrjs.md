@@ -8,4 +8,6 @@ Debrjs is simple and relies on only two collections:
 * `users` - stores all user data such as username, preferences, favourites etc. - managed by the `accounts` Meteor package
 * `questions` - stores all questions, their votes, and answers with their version range
 
-Answers will be versioned.
+Answers will be versioned as described on the [Design Considerations](https://github.com/d4nyll/debrjs/wiki/Design-Considerations#versioning) page.
+
+We will use the [`meteor-simple-schema`](https://github.com/aldeed/meteor-simple-schema), [`meteor-collection2`](https://github.com/aldeed/meteor-collection2) to apply a schema to all collections. [`meteor-autoform`](https://github.com/aldeed/meteor-autoform) will be used to generate the UI for updating the collections.
