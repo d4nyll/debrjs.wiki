@@ -20,13 +20,22 @@ Versioning was not as simple as first thought, because the chosen method must be
 1. Conflicting edits
 
 #### What to store?
-1. A new document per revision, with version id. Pros - Easy and quick to implement. Cons - Takes a lot of space, inefficient when querying since all questions must be sorted to obtain the latest version before querying.
-2. A new document per revision, with version id and a current flag. Pros - (Compared to 1.) Pros - More efficient when querying. Cons - Must update the current flag - cannot guarantee transaction.
-3. Stores only the difference between revisions. Pros - Save space. Cons - must rebuild the document each time it is queried.
+1. A new object per revision, contains all properties with version id. Pros - Easy and quick to implement. Cons - inefficient when querying since all questions must be sorted to obtain the latest version before querying.
+2. A new object per revision, with version id and a current flag. Pros - (Compared to 1.) Pros - More efficient when querying. Cons - Must update the current flag - cannot guarantee transaction.
+3. Stores only the difference between revisions. Pros - Save space. Cons - must rebuild the document each time it is queried - complex (aggregation framework or MapReduce) and slow.
 
 #### How to store?
 1. All revisions inside a single document. Pros - Ensures atomicity. Cons - Large files makes querying slow; each file has a size limit
-2. One document per revision
+2. One document per revision. Cons - Takes a lot of space
 
 #### Improvements
 1. Archive old revisions into a separate collection
+
+#### Final Decision
+1. One document per revision - potential for hundreads of revisions
+2. A new object per revision with version ID and a `current` flag
+3. Use Cron-like operations to archive document which are older than 5 revisions
+4. Have Cron-like operations which checks for documents with the same question ID, different revisions but have the `current` flag, which can occur when the writing operation succeeded but the update operation didn't. Also sort the results to ensure it *is* indeed the latest revision.
+
+#### Future considerations
+1. Stores only the difference between revisions in the Archive collection as it saves space and it will not be accessed frequently so can be slow.
