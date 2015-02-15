@@ -5,10 +5,11 @@ Debrjs is built with [Meteor](https://www.meteor.com/), "a complete open source 
 Debrjs uses [MongoDB](http://www.mongodb.org/) as its database.
 
 ### Collections
-Debrjs is simple and relies on only two collections:
+Debrjs is simple and relies on only three collections:
 
 * `users` - stores all user data such as username, preferences, favourites etc. - managed by the `accounts` Meteor package
-* `questions` - stores all questions, their votes, and answers with their version range
+* `questions` - stores all questions, their votes, and aliases
+* `answers` - stores all answers, their votes, and answers with their version range
 
 Answers will be versioned as described on the [Design Considerations](https://github.com/d4nyll/debrjs/wiki/Design-Considerations#versioning) page.
 
