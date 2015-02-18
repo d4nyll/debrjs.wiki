@@ -15,6 +15,19 @@ Answers will be versioned as described on the [Design Considerations](https://gi
 
 We will use the [`meteor-simple-schema`](https://github.com/aldeed/meteor-simple-schema), [`meteor-collection2`](https://github.com/aldeed/meteor-collection2) to apply a schema to all collections. [`meteor-autoform`](https://github.com/aldeed/meteor-autoform) will be used to generate the UI for updating the collections.
 
+## Security
+
+All changes to collections must be done through server-side methods, which will:
+
+1. Check whether the user has permissions to perform the action, using the [`meteor-roles`](https://github.com/alanning/meteor-roles) package, and
+2. Check whether the new document fits the schema using the `meteor-collection2` package
+
+The following will be published to the user, and subscribed at the template-level:
+
+1. All properties of the `user` document for the current user for the user page
+2. The answer and question document for the current page
+3. The latest, say, 20 questions for the front page
+
 ## UI Components
 ### Diffs
 [jsdiff](https://github.com/kpdecker/jsdiff) will be used to highlight differences between revisions.
