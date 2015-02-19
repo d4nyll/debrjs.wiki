@@ -7,7 +7,7 @@ Debrjs uses [MongoDB](http://www.mongodb.org/) as its database.
 ### Collections
 Debrjs is simple and relies on only three collections:
 
-* `users` - stores all user data such as username, preferences, favourites etc. - managed by the [`accounts`](http://docs.meteor.com/#/full/accounts_api) Meteor package
+* `users` - stores all user data such as username, preferences, bookmarks etc. - managed by the [`accounts`](http://docs.meteor.com/#/full/accounts_api) Meteor package
 * `questions` - stores all questions, their votes, and aliases
 * `answers` - stores all answers, their votes, and answers with their version range
 
