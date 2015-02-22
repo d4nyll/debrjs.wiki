@@ -39,3 +39,6 @@ Versioning was not as simple as first thought, because the chosen method must be
 
 #### Future considerations
 1. Stores only the difference between revisions in the Archive collection as it saves space and it will not be accessed frequently so can be slow.
+
+### ID value
+While it is easy to use an [ObjectID](http://docs.mongodb.org/manual/reference/object-id/) value for the question and answers, it is not very human-readable/friendly. Thus, it would be much more intuitive to a user if the question and answers are identified using a sequential sequence of numbers. To implement this, we will use the [Counters Collection pattern](http://docs.mongodb.org/manual/tutorial/create-an-auto-incrementing-field/#use-counters-collection).
